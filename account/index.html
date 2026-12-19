@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account | GymStreak</title>
+<meta name="description" content="Create your free GymStreak account or log in.">
+<link rel="canonical" href="https://gymstreak.fit/account/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GymStreak">
+<meta property="og:title" content="Your account | GymStreak">
+<meta property="og:description" content="Create your free GymStreak account or log in.">
+<meta property="og:url" content="https://gymstreak.fit/account/">
+
+<meta name="theme-color" content="#0e0e12">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="36" height="36">GymStreak</a><nav><a href="/#finder">Plan finder</a><a href="/exercises/">Exercises</a><a href="/#pro">Pricing</a><a href="/account/" data-account-link>Log in</a><a class="btn small" href="/#pro">Start free trial</a></nav></header>
+<main><div class="wrap"><section id="account" class="account">
+<p class="msg hint" role="alert" aria-live="polite"></p>
+<div data-view="signup"><h1>Create your free account</h1><p class="muted">One account for the website and the app. Your profile and progress stay private to you.</p>
+<form novalidate><label>Full name<input name="name" maxlength="24" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Country<select name="country"><option value="PK">Pakistan</option><option value="IN">India</option><option value="AE">UAE</option><option value="SA">Saudi Arabia</option><option value="GB">UK</option><option value="US">USA</option><option value="CA">Canada</option><option value="BD">Bangladesh</option><option value="TR">Turkey</option><option value="OT">Other</option></select></label>
+<label>Password<input name="password" type="password" autocomplete="new-password" required></label>
+<label>Confirm password<input name="password2" type="password" autocomplete="new-password" required></label>
+<p class="muted small">At least 8 characters, with letters and numbers.</p>
+<label class="check"><input name="agree" type="checkbox"> I am 13 or older and agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</label>
+<button class="btn" type="submit">Create my account</button></form>
+<p>Already have an account? <button class="linkbtn" data-go="login">Log in</button></p></div>
+<div data-view="login" hidden><h1>Log in</h1>
+<form novalidate><label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn" type="submit">Log in</button></form>
+<p><button class="linkbtn" data-go="forgot">Forgot password?</button> · New here? <button class="linkbtn" data-go="signup">Create an account</button></p></div>
+<div data-view="forgot" hidden><h1>Reset your password</h1><form novalidate><label>Email<input name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Send reset link</button></form><p><button class="linkbtn" data-go="login">Back to log in</button></p></div>
+<div data-view="newpw" hidden><h1>Choose a new password</h1><form novalidate><label>New password<input name="password" type="password" autocomplete="new-password" required></label><p class="muted small">At least 8 characters, with letters and numbers.</p><button class="btn" type="submit">Save new password</button></form></div>
+<div data-view="sent" hidden><h1>Check your email ✉️</h1><p>We sent a confirmation link to <b data-sent-to></b>. Tap it to activate your account, then log in.</p><p><button class="btn ghost" data-resend type="button">Resend email</button> <button class="linkbtn" data-go="login">I’ve confirmed — log in</button></p></div>
+<div data-view="me" hidden><h1>Hi, <span data-name></span> 👋</h1><p class="muted">Logged in as <b data-email></b></p>
+<div class="actions"><a class="btn" data-checkout href="/#pro">Start 7-day free trial</a><button class="btn ghost" data-logout type="button">Log out</button></div>
+<p class="muted small">Use the same email at checkout so Pro is linked to this account. The Android app is coming soon to Google Play — log in there with the same email and password.</p></div>
+</section></div></main>
+<footer><p>© 2026 GymStreak · <a href="/exercises/">Exercise library</a> · <a href="/account/">Account</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/delete-data/">Delete your data</a> · <a href="mailto:support@gymstreak.fit">support@gymstreak.fit</a></p>
+<p class="muted">GymStreak gives general fitness information, not medical advice. Talk to a doctor before starting if you have a health condition.</p></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

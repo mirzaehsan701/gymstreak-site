@@ -257,3 +257,14 @@ section.wrap { margin-block: 110px; }
   .fields { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .embers, .strip div { animation: none; } .embers { display: none; } .pulse { animation: none; } }
+.account { max-width: 520px; margin: 60px auto 80px; }
+.account form { display: grid; gap: 12px; margin-top: 18px; }
+.account label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--mute); }
+.account input, .account select { padding: 13px 14px; border-radius: 12px; border: 1px solid #2c2c36; background: #101015; color: #fff; font: inherit; }
+.account label.check { flex-direction: row; align-items: flex-start; gap: 10px; color: #cfcfd8; }
+.account label.check input { margin-top: 4px; }
+.account .btn { justify-content: center; }
+.linkbtn { background: none; border: 0; color: #ff7a6e; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+.msg:empty { display: none; }
+.hint.ok { background: #0f2a17; color: #8ef0a8; }
+.hint { background: #1f1a10; color: #ffd60a; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
