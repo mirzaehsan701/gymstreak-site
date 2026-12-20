@@ -11,7 +11,7 @@
 <meta property="og:title" content="Your account | GymStreak">
 <meta property="og:description" content="Create your GymStreak account or log in.">
 <meta property="og:url" content="https://gymstreak.fit/account/">
-
+<meta property="og:image" content="https://gymstreak.fit/og.jpg"><meta name="twitter:card" content="summary_large_image">
 
 <meta name="theme-color" content="#0e0e12">
 <script>document.documentElement.classList.add('js')</script>
@@ -44,8 +44,9 @@
 <div data-view="newpw" hidden><h1>Choose a new password</h1><form novalidate><label>New password<input name="password" type="password" autocomplete="new-password" required></label><p class="muted small">At least 8 characters, with letters and numbers.</p><button class="btn" type="submit">Save new password</button></form></div>
 <div data-view="sent" hidden><h1>Check your email ✉️</h1><p>We sent a confirmation link to <b data-sent-to></b>. Tap it to activate your account, then log in.</p><p><button class="btn ghost" data-resend type="button">Resend email</button> <button class="linkbtn" data-go="login">I’ve confirmed — log in</button></p></div>
 <div data-view="me" hidden><h1>Hi, <span data-name></span> 👋</h1><p class="muted">Logged in as <b data-email></b></p>
+<div class="admin-only"><p class="hint ok">👑 Admin account. Everything is unlocked for you, in the app too. No trial, no payment.</p><p><a class="btn" href="/admin/">Open admin dashboard</a></p></div>
 <div class="actions"><a class="btn" data-checkout href="/#pro">Start 7-day free trial</a><button class="btn ghost" data-logout type="button">Log out</button></div>
-<p class="muted small">Use the same email at checkout so Pro is linked to this account. The Android app is coming soon to Google Play.</p></div>
+<p class="muted small not-admin">Use the same email at checkout so Pro is linked to this account. The Android app is coming soon to Google Play.</p></div>
 </section></div></main>
 <footer><p>© 2026 GymStreak · <a href="/exercises/">Exercise library</a> · <a href="/account/">Account</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/delete-data/">Delete your data</a> · <a href="mailto:support@gymstreak.fit">support@gymstreak.fit</a></p>
 <p class="muted">GymStreak gives general fitness information, not medical advice. Talk to a doctor before starting if you have a health condition.</p></footer>

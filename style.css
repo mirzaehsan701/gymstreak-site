@@ -292,3 +292,7 @@ section.wrap { margin-block: 110px; }
 .aplan { padding: 2px 8px; border-radius: 6px; background: var(--line); white-space: nowrap; } .aplan.paying, .aplan.prize { background: var(--green); color: #000; } .aplan.ended { color: var(--red); }
 .admin dialog { width: min(440px, 92vw); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; } .admin dialog::backdrop { background: #000a; }
 .admin dialog textarea { width: 100%; box-sizing: border-box; margin: 10px 0; } .admin dialog select { width: 100%; }
+
+/* admin account: no prices, no trial */
+.admin-only { display: none; } .is-admin .admin-only { display: block; }
+.is-admin .not-admin, .is-admin [data-checkout], .is-admin [data-checkout-direct], .is-admin a[href="/#pro"], .is-admin a[href="#pro"], .is-admin #pro { display: none; }
