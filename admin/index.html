@@ -22,29 +22,50 @@
 
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="36" height="36">RepBrisk</a><nav><a href="/#finder">Plan finder</a><a href="/exercises/">Exercises</a><a href="/#pro">Pricing</a><a href="/account/" data-account-link>Log in</a><a class="btn small" href="/#pro">Start free trial</a></nav></header>
-<main><div class="wrap"><section class="admin"><p class="msg hint" role="alert" aria-live="polite"></p>
-<div data-view="login" class="account" hidden><h1>Admin</h1><form><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Log in</button></form>
+<header class="top"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="36" height="36">RepBrisk</a><nav><a href="/#finder">Plan finder</a><a href="/exercises/">Exercises</a><a href="/#pro">Pricing</a><a href="/account/" data-account-link>Log in</a></nav><a class="btn small top-cta" href="/#pro">Start free trial</a></header>
+<main><section class="admin"><p class="msg hint" role="alert" aria-live="polite"></p>
+<div data-view="login" class="account wrap" hidden><h1>Admin</h1><form><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Log in</button></form>
 <p class="muted small">No password yet, or forgot it? Use the <a href="/account/">account page</a>.</p></div>
-<div data-view="dash" hidden>
-<div class="atools"><h1 style="flex:1;margin:0">Admin dashboard</h1><button data-act="refresh">Refresh</button><button data-act="logout">Log out</button></div>
+<div data-view="dash" class="admin-wrap" hidden>
+<aside class="aside">
+<div class="who"><b>👑 Admin</b><small id="who"></small></div>
+<nav><button data-tab="overview" class="on"><span>📊</span>Overview</button><button data-tab="people" class=""><span>👥</span>People</button><button data-tab="race" class=""><span>🏆</span>Free month race</button><button data-tab="messages" class=""><span>📣</span>Messages</button><button data-tab="content" class=""><span>🏋️</span>Exercises & videos</button><button data-tab="plans" class=""><span>📅</span>Plans</button></nav>
+<div class="aside-foot"><button data-act="refresh">↻ Refresh</button><a href="/">View website</a><button data-act="logout">Log out</button></div>
+</aside>
+<div class="admin-main">
+<div data-tab-pane="overview">
+<header class="ahead"><h1>Overview</h1><p class="muted">Everything about your users, live.</p></header>
 <div id="tiles" class="atiles"></div>
 <div class="agrid">
-<div class="apanel"><h2>Who joins and who drops off</h2><div id="funnel"></div></div>
-<div class="apanel"><h2>🏆 Free month race</h2><p class="muted small" id="race-info"></p><div id="race"></div></div>
+<div class="apanel wide"><h2>Who joins and who drops off</h2><div id="funnel"></div></div>
 <div class="apanel"><h2>Where visitors come from (30 days)</h2><div id="src-visits"></div></div>
 <div class="apanel"><h2>Where accounts come from</h2><div id="src-users"></div></div>
 <div class="apanel"><h2>Countries</h2><div id="countries"></div></div>
 <div class="apanel"><h2>First page visited (30 days)</h2><div id="pages"></div></div>
-</div>
-<h2>People</h2>
+</div></div>
+<div data-tab-pane="people" hidden>
+<header class="ahead"><h1>People</h1><p class="muted">Search, filter, help with login, or send a message.</p></header>
 <div class="atools"><input id="q" type="search" placeholder="Search name, email, country, source" aria-label="Search people"><select id="filter" aria-label="Filter people"></select><select id="sort" aria-label="Sort people"><option value="joined">Newest first</option><option value="streak">Highest streak first</option></select></div>
-<div class="atools"><span class="muted" id="found" style="flex:1"></span><button data-act="all">Select shown</button><button data-act="none">Clear</button><button data-act="message">Message selected</button></div>
+<div class="atools"><span class="muted" id="found" style="flex:1"></span><button data-act="all">Select shown</button><button data-act="none">Clear</button><button data-act="message" class="primary">Message selected</button></div>
 <div class="atable"><table><thead><tr><th></th><th>Name</th><th>Country</th><th>Source</th><th>Joined</th><th>Last login</th><th>Streak</th><th>Plan</th><th>Help</th></tr></thead><tbody id="users"></tbody></table></div>
-<h2>Sent messages</h2><div class="apanel" id="sent"></div>
 </div>
-<dialog id="compose"><form method="dialog"><h2></h2><select aria-label="Ready-made messages"></select><textarea rows="4" maxlength="300" aria-label="Message" placeholder="Write a message (max 300 letters)"></textarea><div class="atools"><button value="send">Send</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
-</section></div></main>
+<div data-tab-pane="race" hidden>
+<header class="ahead"><h1>🏆 Free month race</h1><p class="muted" id="race-info"></p></header>
+<div class="apanel" id="race"></div></div>
+<div data-tab-pane="messages" hidden>
+<header class="ahead"><h1>Messages</h1><p class="muted">Messages show up in the app the next time the person opens it.</p></header>
+<div class="apanel" id="sent"></div></div>
+<div data-tab-pane="content" hidden>
+<header class="ahead"><h1>Exercises & videos</h1><p class="muted">Every move in the app. Tap a card to watch its videos.</p></header>
+<div class="atools"><input id="cq" type="search" placeholder="Search exercise or muscle" aria-label="Search exercises"><select id="ckind" aria-label="Kind"><option value="">All</option><option value="exercise">Workout moves</option><option value="warmup">Warm-ups</option><option value="journey">Weight-loss journey</option></select></div>
+<div id="content" class="cgrid"></div></div>
+<div data-tab-pane="plans" hidden>
+<header class="ahead"><h1>Plans</h1><p class="muted">The weekly plan each goal and level gets.</p></header>
+<div id="plans"></div></div>
+</div></div>
+<dialog id="compose"><form method="dialog"><h2></h2><select aria-label="Ready-made messages"></select><textarea rows="4" maxlength="300" aria-label="Message" placeholder="Write a message (max 300 letters)"></textarea><div class="atools"><button value="send" class="primary">Send</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="watch"><form method="dialog"><h2></h2><div class="vids"></div><p class="muted small"></p><button value="close">Close</button></form></dialog>
+</section></main>
 <footer><p>© 2026 RepBrisk · <a href="/exercises/">Exercise library</a> · <a href="/account/">Account</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/delete-data/">Delete your data</a> · <a href="mailto:support@repbrisk.com">support@repbrisk.com</a></p>
 <p class="muted">RepBrisk gives general fitness information, not medical advice. Talk to a doctor before starting if you have a health condition.</p></footer>
 <script type="module" src="/admin.js"></script>
