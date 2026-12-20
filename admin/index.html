@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | GymStreak</title>
+<meta name="description" content="GymStreak admin.">
+<link rel="canonical" href="https://gymstreak.fit/admin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GymStreak">
+<meta property="og:title" content="Admin | GymStreak">
+<meta property="og:description" content="GymStreak admin.">
+<meta property="og:url" content="https://gymstreak.fit/admin/">
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0e12">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="36" height="36">GymStreak</a><nav><a href="/#finder">Plan finder</a><a href="/exercises/">Exercises</a><a href="/#pro">Pricing</a><a href="/account/" data-account-link>Log in</a><a class="btn small" href="/#pro">Start free trial</a></nav></header>
+<main><div class="wrap"><section class="admin"><p class="msg hint" role="alert" aria-live="polite"></p>
+<div data-view="login" class="account" hidden><h1>Admin</h1><form><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Log in</button></form>
+<p class="muted small">No password yet, or forgot it? Use the <a href="/account/">account page</a>.</p></div>
+<div data-view="dash" hidden>
+<div class="atools"><h1 style="flex:1;margin:0">Admin dashboard</h1><button data-act="refresh">Refresh</button><button data-act="logout">Log out</button></div>
+<div id="tiles" class="atiles"></div>
+<div class="agrid">
+<div class="apanel"><h2>Who joins and who drops off</h2><div id="funnel"></div></div>
+<div class="apanel"><h2>🏆 Free month race</h2><p class="muted small" id="race-info"></p><div id="race"></div></div>
+<div class="apanel"><h2>Where visitors come from (30 days)</h2><div id="src-visits"></div></div>
+<div class="apanel"><h2>Where accounts come from</h2><div id="src-users"></div></div>
+<div class="apanel"><h2>Countries</h2><div id="countries"></div></div>
+<div class="apanel"><h2>First page visited (30 days)</h2><div id="pages"></div></div>
+</div>
+<h2>People</h2>
+<div class="atools"><input id="q" type="search" placeholder="Search name, email, country, source" aria-label="Search people"><select id="filter" aria-label="Filter people"></select><select id="sort" aria-label="Sort people"><option value="joined">Newest first</option><option value="streak">Highest streak first</option></select></div>
+<div class="atools"><span class="muted" id="found" style="flex:1"></span><button data-act="all">Select shown</button><button data-act="none">Clear</button><button data-act="message">Message selected</button></div>
+<div class="atable"><table><thead><tr><th></th><th>Name</th><th>Country</th><th>Source</th><th>Joined</th><th>Last login</th><th>Streak</th><th>Plan</th><th>Help</th></tr></thead><tbody id="users"></tbody></table></div>
+<h2>Sent messages</h2><div class="apanel" id="sent"></div>
+</div>
+<dialog id="compose"><form method="dialog"><h2></h2><select aria-label="Ready-made messages"></select><textarea rows="4" maxlength="300" aria-label="Message" placeholder="Write a message (max 300 letters)"></textarea><div class="atools"><button value="send">Send</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+</section></div></main>
+<footer><p>© 2026 GymStreak · <a href="/exercises/">Exercise library</a> · <a href="/account/">Account</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/delete-data/">Delete your data</a> · <a href="mailto:support@gymstreak.fit">support@gymstreak.fit</a></p>
+<p class="muted">GymStreak gives general fitness information, not medical advice. Talk to a doctor before starting if you have a health condition.</p></footer>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

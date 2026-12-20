@@ -268,3 +268,27 @@ section.wrap { margin-block: 110px; }
 .msg:empty { display: none; }
 .hint.ok { background: #0f2a17; color: #8ef0a8; }
 .hint { background: #1f1a10; color: #ffd60a; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+
+/* ---------- admin ---------- */
+.admin [hidden] { display: none; }
+.admin h2 { font-size: 20px; margin: 28px 0 10px; }
+.admin small { display: block; color: var(--mute); font-weight: 400; }
+.atiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.atile, .apanel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.atile b { font-size: 28px; }
+.agrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+.apanel h2 { margin: 0 0 10px; font-size: 16px; }
+.abar { display: grid; grid-template-columns: minmax(90px, 42%) 1fr 44px; gap: 8px; align-items: center; margin: 7px 0; font-size: 14px; }
+.abar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.abar i { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .abar i b { display: block; height: 100%; background: var(--red); }
+.abar em { font-style: normal; text-align: right; }
+.arow { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); } .arow span:first-of-type { flex: 1; min-width: 0; }
+.admin button:not(.btn), .admin select, .admin input:not([type=checkbox]), .admin textarea { background: #1f1f27; color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font: inherit; font-size: 14px; }
+.admin button { cursor: pointer; }
+.atools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; } .atools input { flex: 1; min-width: 180px; }
+.atable { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; } .atable table { width: 100%; min-width: 980px; border-collapse: collapse; margin: 0; font-size: 14px; }
+.atable th, .atable td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.aact { white-space: nowrap; } .aact button { margin: 0 6px 0 0; }
+.aplan { padding: 2px 8px; border-radius: 6px; background: var(--line); white-space: nowrap; } .aplan.paying, .aplan.prize { background: var(--green); color: #000; } .aplan.ended { color: var(--red); }
+.admin dialog { width: min(440px, 92vw); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; } .admin dialog::backdrop { background: #000a; }
+.admin dialog textarea { width: 100%; box-sizing: border-box; margin: 10px 0; } .admin dialog select { width: 100%; }
