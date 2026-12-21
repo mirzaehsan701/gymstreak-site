@@ -339,12 +339,13 @@ section.wrap { margin-block: 110px; }
 .phase-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
 .phase-head > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, var(--red), var(--orange)); font-weight: 800; font-size: 19px; flex: none; }
 .phase-head h3 { margin: 0; } .phase-head small { color: var(--mute); }
-.week7 { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-.week7 .day { background: #101015; border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; }
+.week7 { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; counter-reset: day; }
+.week7 .day::before { counter-increment: day; content: 'Day ' counter(day); display: block; margin-bottom: 6px; color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.week7 .day { background: #101015; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
 .week7 .day b { display: block; margin-bottom: 4px; } .week7 .day small { display: block; color: var(--mute); margin-bottom: 6px; }
 .week7 .day ul { margin: 0; padding-left: 16px; } .week7 .day li { margin: 4px 0; color: #d6d6df; } .week7 .day em { display: block; font-style: normal; color: var(--orange); font-size: 12px; }
 .week7 .day.rest { opacity: .55; }
-.week7.compact { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
+.week7.compact { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .goal-split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 26px; align-items: start; }
 .meals { list-style: none; padding: 0; display: grid; gap: 10px; }
 .meals li { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: #cfcfd8; } .meals b { display: block; color: #fff; }
@@ -420,3 +421,18 @@ section.wrap { margin-block: 110px; }
 .food-line button { padding: 10px 12px; border-radius: 10px; border: 1px solid #2c2c36; background: #1d1d25; color: #fff; cursor: pointer; }
 .food-total { margin: 14px 0 6px; font-size: 16px; } .err-inline { color: #ff8a80; }
 @media (max-width: 600px) { .food-line { grid-template-columns: 1fr 90px; } .food-line span { grid-column: 1; } }
+
+/* ---------- admin: unlocked videos ---------- */
+.vcard.open video, .locked-video.open video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.vcard.open span { inset: 0 0 auto 0; padding: 12px 14px 30px; background: linear-gradient(rgba(0, 0, 0, .85), transparent); pointer-events: none; }
+.is-admin .vcard img { filter: none; transform: none; } .is-admin .vcard .lock, .is-admin .locked-video span { display: none; }
+
+/* ---------- Snap Meal ---------- */
+.snap { margin: 20px 0; padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid rgba(255, 59, 48, .35); }
+.snap-quota { font-weight: 800; color: var(--orange); margin: 0 0 10px; }
+.snap .adult { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-weight: 600; }
+.snap .link { background: none; border: 0; color: var(--orange); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.snap-row { padding: 12px; margin: 10px 0; border-radius: 14px; background: #101015; border: 1px solid var(--line); }
+.snap-row select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #2c2c36; background: #101015; color: #fff; font: inherit; margin: 6px 0; }
+.snap .food-line { grid-template-columns: 1fr auto auto; }
+.snap-total { display: grid; gap: 4px; padding: 12px; border-radius: 12px; background: #1f1a10; color: #ffd60a; margin: 12px 0; } .snap-total small { color: #e6d39a; }
