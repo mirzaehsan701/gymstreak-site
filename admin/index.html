@@ -11,18 +11,19 @@
 <meta property="og:title" content="Admin | RepBrisk">
 <meta property="og:description" content="RepBrisk admin.">
 <meta property="og:url" content="https://repbrisk.com/admin/">
-<meta property="og:image" content="https://repbrisk.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://repbrisk.com/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Admin | RepBrisk"><meta name="twitter:description" content="RepBrisk admin."><meta name="twitter:image" content="https://repbrisk.com/og.jpg">
+
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e0e12">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=mxxplkf0">
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jakarta-italic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=mxxt1th7">
 
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="36" height="36">RepBrisk</a><nav aria-label="Main"><a href="/tools/workout-plan-generator/">Plan generator</a><a href="/workouts/">Workouts</a><a href="/exercises/">Exercises</a><a href="/tools/snap-meal/">Snap Meal</a><a href="/tools/">Tools</a><a href="/#pro">Pricing</a><a href="/account/" data-account-link>Log in</a></nav><a class="btn small top-cta" href="/tools/workout-plan-generator/">Find my plan</a></header>
+<header class="top"><a class="logo" href="/"><img src="/logo-72.webp" alt="" width="36" height="36">RepBrisk</a><nav aria-label="Main"><a href="/tools/workout-plan-generator/">Plan generator</a><a href="/workouts/">Workouts</a><a href="/exercises/">Exercises</a><a href="/tools/snap-meal/">Snap Meal</a><a href="/tools/">Tools</a><a href="/pricing/">Pricing</a><a href="/app/" data-account-link>Log in</a></nav><a class="btn small top-cta" href="/start/">Build my free plan</a></header>
 <main><section class="admin"><p class="msg hint" role="alert" aria-live="polite"></p>
 <div data-view="login" class="account wrap" hidden><h1>Admin</h1><form><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Log in</button></form>
 <p class="muted small">No password yet, or forgot it? Use the <a href="/account/">account page</a>.</p></div>
@@ -34,14 +35,22 @@
 </aside>
 <div class="admin-main">
 <div data-tab-pane="overview">
-<header class="ahead"><h1>Overview</h1><p class="muted">Everything about your users, live.</p></header>
+<header class="ahead"><h1>Overview</h1><p class="muted">Real numbers from the database only. Owner and test accounts are left out unless you tick the box.</p></header>
+<div class="atools"><select id="range" aria-label="Time range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+<label class="acheck"><input type="checkbox" id="internal"> Include owner &amp; test accounts</label><span class="muted small" id="excl" style="flex:1"></span>
+<button data-export="users">Export users CSV</button><button data-export="payments">Export payments CSV</button></div>
 <div id="tiles" class="atiles"></div>
 <div class="agrid">
-<div class="apanel wide"><h2>Who joins and who drops off</h2><div id="funnel"></div></div>
-<div class="apanel"><h2>Where visitors come from (30 days)</h2><div id="src-visits"></div></div>
-<div class="apanel"><h2>Where accounts come from</h2><div id="src-users"></div></div>
-<div class="apanel"><h2>Countries</h2><div id="countries"></div></div>
-<div class="apanel"><h2>First page visited (30 days)</h2><div id="pages"></div></div>
+<div class="apanel wide"><h2>Funnel (people who signed up in this period)</h2><div id="funnel"></div></div>
+<div class="apanel wide"><h2>Per day</h2><div id="daily" class="adaily"></div><div id="daily-key" class="adaily-key muted"></div></div>
+<div class="apanel"><h2>Money</h2><div id="money"></div></div>
+<div class="apanel"><h2>Came back to train</h2><div id="retention"></div></div>
+<div class="apanel"><h2>Product events</h2><div id="events"></div></div>
+<div class="apanel"><h2>Where visitors come from</h2><div id="src-visits"></div></div>
+<div class="apanel"><h2>Where sign-ups come from</h2><div id="src-users"></div></div>
+<div class="apanel"><h2>Countries (new sign-ups)</h2><div id="countries"></div></div>
+<div class="apanel"><h2>Most visited pages</h2><div id="pages"></div></div>
+<div class="apanel wide"><h2>Admin log (logins and exports)</h2><div id="audit"></div></div>
 </div></div>
 <div data-tab-pane="people" hidden>
 <header class="ahead"><h1>People</h1><p class="muted">Search, filter, help with login, or send a message.</p></header>
@@ -66,14 +75,15 @@
 <dialog id="compose"><form method="dialog"><h2></h2><select aria-label="Ready-made messages"></select><textarea rows="4" maxlength="300" aria-label="Message" placeholder="Write a message (max 300 letters)"></textarea><div class="atools"><button value="send" class="primary">Send</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
 <dialog id="watch"><form method="dialog"><h2></h2><div class="vids"></div><p class="muted small"></p><button value="close">Close</button></form></dialog>
 </section></main>
+
 <footer><div class="foot">
-<div class="foot-brand"><a class="logo" href="/"><img src="/logo-192.png" alt="" width="30" height="30">RepBrisk</a><p>Your gym plan, calories and streaks in one place.</p><p class="play-soon small"><span>▶</span> Coming soon on Google Play</p></div>
+<div class="foot-brand"><a class="logo" href="/"><img src="/logo-72.webp" alt="" width="30" height="30">RepBrisk</a><p>Your gym plan, calories and streaks in one place.</p><p class="play-soon small">Start today on the web. Android app coming soon — your account, plan and streak carry over.</p></div>
 <nav aria-label="Tools"><p class="foot-h">Free tools</p><a href="/tools/workout-plan-generator/">Workout plan generator</a><a href="/tools/snap-meal/">Snap Meal</a><a href="/nutrition/food-calorie-calculator/">Calorie calculator</a><a href="/tools/plate-calculator/">Plate calculator</a></nav>
 <nav aria-label="Training"><p class="foot-h">Training</p><a href="/fat-loss/">Fat loss</a><a href="/weight-gain/">Muscle &amp; weight gain</a><a href="/workouts/25-minute-gym-workout/">25-minute workout</a><a href="/exercises/">Exercise library</a></nav>
-<nav aria-label="Help"><p class="foot-h">Help</p><a href="/account/">Account</a><a href="/#pro">Pricing</a><a href="mailto:support@repbrisk.com">Contact us</a></nav>
+<nav aria-label="Help"><p class="foot-h">Help</p><a href="/app/">Log in</a><a href="/pricing/">Pricing</a><a href="mailto:support@repbrisk.com">Contact us</a></nav>
 </div>
-<div class="foot-bottom"><span>© 2026 RepBrisk</span><span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-data/">Delete your data</a></span></div>
+<div class="foot-bottom"><span>© 2026 RepBrisk</span><span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/terms/#pro">Refunds &amp; cancellation</a><a href="/delete-data/">Delete your data</a></span></div>
 <p class="foot-note">RepBrisk gives general fitness information, not medical advice. Talk to a doctor before starting if you have a health condition.</p></footer>
-<script type="module" src="/admin.js?v=mxxplkf0"></script>
+<script type="module" src="/admin.js?v=mxxt1th7"></script>
 </body>
 </html>
