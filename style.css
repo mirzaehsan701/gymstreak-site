@@ -506,3 +506,6 @@ video { -webkit-user-select: none; user-select: none; -webkit-touch-callout: non
   footer { padding-bottom: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* site closed for updates: no menu on the pages that stay (account, legal) */
+.top nav, .top .btn, footer { display: none !important; }
